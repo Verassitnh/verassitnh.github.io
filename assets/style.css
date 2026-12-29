@@ -48,3 +48,6 @@ footer a{color:var(--t2);text-decoration:none;margin-right:18px}footer a:hover{c
 .doc details{background:var(--sheet);border-radius:16px;padding:18px 22px;margin-top:12px}
 .doc summary{cursor:pointer;font-weight:600;color:var(--text)}
 @media(max-width:640px){.gallery img{height:440px}.privacy{padding:32px 20px}nav .links a{margin-left:14px}.hero{padding-top:40px}}
+.doc code{font:500 .88em/1.6 "Geist Mono",monospace;color:var(--text);overflow-wrap:anywhere}
+.doc pre{background:var(--sheet);border-radius:16px;padding:18px 22px;margin-top:12px;overflow-x:auto}
+.doc pre code{font-size:14px;overflow-wrap:normal}
