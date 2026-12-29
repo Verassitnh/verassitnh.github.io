@@ -1,9 +1,9 @@
-@font-face{font-family:Geist;src:url(fonts/Geist-Regular.ttf);font-weight:400;font-display:swap}
-@font-face{font-family:Geist;src:url(fonts/Geist-Medium.ttf);font-weight:500;font-display:swap}
-@font-face{font-family:Geist;src:url(fonts/Geist-SemiBold.ttf);font-weight:600;font-display:swap}
-@font-face{font-family:Geist;src:url(fonts/Geist-Bold.ttf);font-weight:700;font-display:swap}
-@font-face{font-family:"Geist Mono";src:url(fonts/GeistMono-Medium.ttf);font-weight:500;font-display:swap}
-@font-face{font-family:"Geist Pixel";src:url(fonts/GeistPixel-Square.ttf);font-display:swap}
+@font-face{font-family:Geist;src:url(fonts/Geist-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Geist;src:url(fonts/Geist-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Geist;src:url(fonts/Geist-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Geist;src:url(fonts/Geist-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url(fonts/GeistMono-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Geist Pixel";src:url(fonts/GeistPixel-Square.woff2) format("woff2");font-display:swap}
 :root{--bg:#0C0C0E;--sheet:#141416;--raised:#1C1C1E;--text:#F2F2F7;--t2:#8E8E93;--t3:#6C6C70;--muted:#AEAEB2;--blue:#4A8BE5;--orange:#F7A23A;--teal:#1DB3A6;--purple:#9D68F0;--red:#EF6B6B;--pink:#F07EB8;--green:#39D353}
 *{box-sizing:border-box;margin:0}
 body{background:var(--bg);color:var(--text);font:400 17px/1.55 Geist,-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
