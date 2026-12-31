@@ -1,0 +1,86 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>API — Chopped: Time Tracker</title><meta name="description" content="Connect other apps and services to Chopped with your API key."><meta name="theme-color" content="#0C0C0E">
+<link rel="icon" href="../assets/icon-64.png"><link rel="apple-touch-icon" href="../assets/icon-180.png">
+<meta property="og:title" content="API — Chopped: Time Tracker"><meta property="og:description" content="Connect other apps and services to Chopped with your API key."><meta property="og:image" content="https://verassitnh.github.io/chopped/assets/icon-512.png">
+<link rel="stylesheet" href="../assets/style.css"></head><body>
+<div class="wrap"><nav><a class="brand" href="../"><img src="../assets/icon-64.png" alt="">Chopped</a><div class="links"><a href="../#features">Features</a><a href="../support/">Support</a><a href="../privacy/">Privacy</a></div></nav></div>
+<main class="doc">
+<p class="label">API</p>
+<h1>Connect other services</h1>
+<p>Your API key lets another app, script or automation see your trackers and entries, start and stop your timer, and add entries. Changes show up on all your devices.</p>
+<h2>Your key</h2>
+<p>In Chopped, open Settings and tap API key. You need to be signed in, and the key works while your Chopped Sync plan is active.</p>
+<p>Treat the key like a password, and don't put it in a web page or a public repository. If someone else gets it, tap Replace key. The old one stops working right away.</p>
+<h2>Making a request</h2>
+<p>Send your key in the <code>Authorization</code> header:</p>
+<pre><code>curl https://chopped-sync.chopped-backend.workers.dev/api/v1/timer \
+  -H "Authorization: Bearer YOUR_API_KEY"</code></pre>
+<p>Requests and answers are JSON. Trackers can be given by name or by <code>id</code>. Names ignore upper and lower case.</p>
+<h2>Trackers</h2>
+<p><code>GET /api/v1/trackers</code> lists your trackers and their goals.</p>
+<pre><code>{
+  "trackers": [
+    {
+      "id": "6F1C…",
+      "name": "Reading",
+      "color": "#4A8BE5",
+      "icon": "book",
+      "completed": false,
+      "goal": { "minutes": 45, "period": "day" }
+    }
+  ]
+}</code></pre>
+<h2>Timer</h2>
+<p><code>GET /api/v1/timer</code> shows what's running. <code>timer</code> is <code>null</code> when nothing is.</p>
+<pre><code>{
+  "timer": {
+    "tracker": { "id": "6F1C…", "name": "Reading" },
+    "isBreak": false,
+    "start": "2026-12-29T14:30:00.000Z"
+  }
+}</code></pre>
+<p><code>POST /api/v1/timer/start</code> starts a tracker. Only one timer runs at a time, so this stops any other one. Add <code>"isBreak": true</code> to start a break from that tracker.</p>
+<pre><code>curl https://chopped-sync.chopped-backend.workers.dev/api/v1/timer/start \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -d '{"tracker": "Reading"}'</code></pre>
+<p><code>POST /api/v1/timer/stop</code> stops the running timer.</p>
+<p>Both answer with the timer as it is now, and <code>changed</code>, which is <code>false</code> if there was nothing to do.</p>
+<h2>Entries</h2>
+<p><code>GET /api/v1/entries</code> lists your entries, newest first. A running entry has <code>"end": null</code>. You can narrow the list with:</p>
+<ul>
+<li><code>tracker</code>: only this tracker</li>
+<li><code>from</code> and <code>to</code>: only entries that start at or after <code>from</code> and before <code>to</code></li>
+</ul>
+<p>You get up to 200 at a time. If there are more, send the <code>next</code> value back as <code>cursor</code>, with the same filters.</p>
+<pre><code>{
+  "entries": [
+    {
+      "id": "b7e0…",
+      "tracker": { "id": "6F1C…", "name": "Reading" },
+      "isBreak": false,
+      "start": "2026-12-29T14:30:00.000Z",
+      "end": "2026-12-29T15:00:00.000Z"
+    }
+  ],
+  "next": null
+}</code></pre>
+<p><code>POST /api/v1/entries</code> adds a finished entry:</p>
+<pre><code>curl https://chopped-sync.chopped-backend.workers.dev/api/v1/entries \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -d '{"tracker": "Reading", "start": "2026-12-28T20:00:00-06:00", "end": "2026-12-28T20:30:00-06:00"}'</code></pre>
+<p>Times always need a time zone, either <code>Z</code> for UTC or an offset such as <code>-06:00</code>. To change or delete an entry, use the app.</p>
+<h2>When something goes wrong</h2>
+<p>The answer has an <code>error</code> that says what happened, and one of these codes:</p>
+<ul>
+<li><code>400</code>: something in the request is missing or not valid</li>
+<li><code>401</code>: the key is wrong or was replaced</li>
+<li><code>402</code>: your plan isn't active</li>
+<li><code>404</code>: no such tracker or address. Completed trackers can't be started</li>
+<li><code>409</code>: more than one tracker has that name, so use its <code>id</code></li>
+<li><code>429</code>: too many requests. Wait a minute. The limit is about 600 a minute</li>
+</ul>
+<h2>Need help?</h2>
+<p>Email <a href="mailto:jackson.mooring@gmail.com">jackson.mooring@gmail.com</a>.</p>
+</main>
+<div class="wrap"><footer><div><a href="../support/">Support</a><a href="../privacy/">Privacy</a><a href="mailto:jackson.mooring@gmail.com">Contact</a></div><div>© 2026 Jackson Mooring</div></footer></div>
+</body></html>
